@@ -35,6 +35,13 @@ jobs:
       - run: bunx playwright install --with-deps chromium
       - run: bun run build
       - run: bun run test:e2e
+  cosign-installer-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: sigstore/cosign-installer@756fe2d284c7292c4e9b62c8a28f1e5629c59532 # v4.1.3
+        with: { cosign-release: v3.1.3 }
+      - name: Verify the installed Cosign version
+        run: cosign version | grep -Eq '^[[:space:]]*GitVersion:[[:space:]]+v3\.1\.3[[:space:]]*$'
   container-smoke:
     runs-on: ubuntu-latest
     steps:
